@@ -7,7 +7,7 @@ const AuthContext = createContext(null)
 const DEMO_USER = {
     id: 'demo-user-001',
     phone: '+919876543210',
-    user_metadata: { name: 'Pooja Sharma' },
+    user_metadata: { name: 'Poojan Moonat' },
 }
 
 export function AuthProvider({ children }) {
@@ -126,7 +126,7 @@ export function AuthProvider({ children }) {
         verifyOtp,
         signOut,
         // Helper to get display name
-        displayName: user?.user_metadata?.name || user?.phone || 'User',
+        displayName: user?.user_metadata?.name || user?.phone || 'Poojan Moonat',
     }
 
     return (
