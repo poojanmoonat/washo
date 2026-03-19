@@ -1,0 +1,165 @@
+.book-page {
+    padding-bottom: 200px;
+}
+
+/* Vehicle Tabs */
+.vehicle-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    border: var(--border-glass);
+}
+
+.vehicle-tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.vehicle-tab.active {
+    background: var(--color-gradient);
+    color: white;
+    box-shadow: 0 4px 16px rgba(0, 87, 255, 0.3);
+}
+
+/* Sections */
+.book-section {
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    margin-bottom: 14px;
+}
+
+.packages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Date Scroll */
+.date-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+.date-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.date-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    min-width: 68px;
+    background: var(--color-bg-card);
+    border: var(--border-glass);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.date-chip.active {
+    background: var(--color-gradient);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(0, 87, 255, 0.3);
+}
+
+.date-day {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.date-num {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.date-month {
+    font-size: 0.6rem;
+    opacity: 0.7;
+}
+
+/* Time Grid */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.time-chip {
+    padding: 10px 8px;
+    background: var(--color-bg-card);
+    border: var(--border-glass);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.time-chip.active {
+    background: rgba(0, 200, 255, 0.1);
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+}
+
+/* Footer */
+.book-footer {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    padding: 16px 24px 16px;
+    background: linear-gradient(0deg, var(--color-bg) 60%, transparent 100%);
+    z-index: 50;
+}
+
+.book-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.summary-label {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.summary-price {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--color-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

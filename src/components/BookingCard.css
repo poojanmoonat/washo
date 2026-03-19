@@ -1,0 +1,49 @@
+.booking-card {
+    padding: 18px;
+    cursor: pointer;
+}
+
+.booking-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.booking-service {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.booking-vehicle {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.booking-card-bottom {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.booking-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.detail-icon {
+    font-size: 0.85rem;
+}
+
+.booking-amount {
+    margin-left: auto;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--color-cyan);
+}

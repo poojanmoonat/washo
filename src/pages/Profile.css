@@ -1,0 +1,212 @@
+.profile-page {
+    padding-bottom: 120px;
+}
+
+/* Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(0, 87, 255, 0.3);
+}
+
+.profile-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+}
+
+.profile-phone {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 6px;
+}
+
+.profile-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+}
+
+.profile-dot {
+    color: var(--color-text-muted);
+}
+
+/* Referral */
+.referral-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, rgba(0, 87, 255, 0.1) 0%, rgba(0, 200, 255, 0.05) 100%);
+    border-color: rgba(0, 87, 255, 0.15);
+}
+
+.referral-label {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.referral-code {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 0.04em;
+}
+
+.copy-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+}
+
+/* Section */
+.profile-section {
+    margin-bottom: 24px;
+}
+
+.profile-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.profile-section h3 {
+    font-size: 1rem;
+}
+
+.add-btn {
+    background: none;
+    border: none;
+    color: var(--color-cyan);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Vehicles */
+.vehicles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vehicle-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+}
+
+.vehicle-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.vehicle-name {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.vehicle-plate {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.04em;
+}
+
+/* Menu */
+.profile-menu {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-card);
+    border: var(--border-glass);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    text-align: left;
+    width: 100%;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.menu-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.menu-label {
+    flex: 1;
+}
+
+.menu-arrow {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+}
+
+/* Logout */
+.logout-btn {
+    margin-top: 8px;
+    color: var(--color-error);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--color-error);
+}
