@@ -210,3 +210,24 @@
     background: rgba(239, 68, 68, 0.1);
     border-color: var(--color-error);
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .profile-header {
+        padding: 32px;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 1.8rem;
+    }
+
+    .profile-name {
+        font-size: 1.35rem;
+    }
+
+    .logout-btn {
+        max-width: 320px;
+    }
+}

@@ -163,3 +163,25 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .packages-list {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .packages-list > * {
+        flex: 1;
+    }
+
+    .time-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .book-footer {
+        max-width: 1200px;
+        bottom: 0;
+        padding: 20px 48px;
+    }
+}

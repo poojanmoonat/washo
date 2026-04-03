@@ -179,3 +179,22 @@
     color: var(--color-text-muted);
     margin-top: 10px;
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .payment-footer {
+        max-width: 1200px;
+        bottom: 0;
+        padding: 20px 48px;
+    }
+
+    .methods-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .method-card {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 280px;
+    }
+}

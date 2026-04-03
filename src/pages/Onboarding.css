@@ -102,3 +102,25 @@
     border-radius: 4px;
     background: var(--color-gradient);
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .onboarding-page {
+        padding: 40px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .slide-emoji {
+        font-size: 6rem;
+    }
+
+    .slide-title {
+        font-size: 2.25rem;
+    }
+
+    .slide-desc {
+        max-width: 420px;
+        font-size: 1.05rem;
+    }
+}

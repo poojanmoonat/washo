@@ -50,7 +50,7 @@ export default function Profile() {
                 </div>
                 <div className="profile-info">
                     <h2 className="profile-name">{profile?.name || 'User'}</h2>
-                    <p className="profile-phone">{profile?.phone || ''}</p>
+                    <p className="profile-phone">{profile?.email || profile?.phone || ''}</p>
                     <div className="profile-stats">
                         <span className="profile-stat">12 washes</span>
                         <span className="profile-dot">·</span>

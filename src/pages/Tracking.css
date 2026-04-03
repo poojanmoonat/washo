@@ -211,3 +211,15 @@
     font-size: 0.72rem;
     color: var(--color-text-muted);
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .map-container {
+        height: 320px;
+        border-radius: var(--radius-lg);
+    }
+
+    .eta-card {
+        padding: 20px 28px;
+    }
+}

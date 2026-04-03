@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
+import { useAuth } from '../context/AuthContext'
 import {
     mockServices,
     mockBookings,
@@ -213,33 +214,47 @@ export function useNotifications() {
 }
 
 /**
- * Hook to fetch user profile
+ * Hook to fetch user profile — merges auth data with profile/mock data
  */
 export function useProfile() {
     const [profile, setProfile] = useState(null)
     const [loading, setLoading] = useState(true)
+    const { user, displayName, isDemoMode } = useAuth()
 
     useEffect(() => {
-        if (!isSupabaseConfigured()) {
-            setProfile(mockUser)
+        if (!isSupabaseConfigured() || isDemoMode) {
+            // In demo mode, merge auth user's real name/email into mock profile
+            const authProfile = {
+                ...mockUser,
+                name: displayName || mockUser.name,
+                email: user?.email || mockUser.email,
+                phone: user?.phone || mockUser.phone,
+            }
+            setProfile(authProfile)
             setLoading(false)
             return
         }
 
         const fetchProfile = async () => {
-            const { data: { user } } = await supabase.auth.getUser()
-            if (user) {
+            const { data: { user: authUser } } = await supabase.auth.getUser()
+            if (authUser) {
                 const { data } = await supabase
                     .from('users')
                     .select('*')
-                    .eq('id', user.id)
+                    .eq('id', authUser.id)
                     .single()
-                setProfile(data)
+
+                // Merge auth metadata with DB profile
+                setProfile({
+                    ...data,
+                    name: data?.name || authUser.user_metadata?.full_name || authUser.email?.split('@')[0],
+                    email: data?.email || authUser.email,
+                })
             }
             setLoading(false)
         }
         fetchProfile()
-    }, [])
+    }, [user, displayName, isDemoMode])
 
     return { profile, loading }
 }

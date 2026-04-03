@@ -158,3 +158,27 @@
     flex-direction: column;
     gap: 12px;
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .confirm-page {
+        padding-top: 108px;
+    }
+
+    .confirm-summary {
+        max-width: 480px;
+    }
+
+    .confirm-actions {
+        max-width: 480px;
+        flex-direction: row;
+    }
+
+    .confirm-actions .btn {
+        flex: 1;
+    }
+
+    .confirm-title {
+        font-size: 2.25rem;
+    }
+}

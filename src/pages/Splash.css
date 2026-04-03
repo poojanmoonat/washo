@@ -142,3 +142,28 @@
 .splash-cta:hover .btn-arrow {
     transform: translateX(4px);
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .splash-logo {
+        width: 160px;
+        height: 160px;
+        border-radius: 36px;
+    }
+
+    .splash-title {
+        font-size: 4rem;
+    }
+
+    .splash-tagline {
+        font-size: 1.3rem;
+    }
+
+    .splash-sub {
+        font-size: 0.95rem;
+    }
+
+    .splash-cta {
+        max-width: 400px;
+    }
+}

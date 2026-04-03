@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute'
+import DesktopNav from './components/DesktopNav'
 import Splash from './pages/Splash'
 import Onboarding from './pages/Onboarding'
 import Login from './pages/Login'
@@ -15,6 +16,7 @@ import Notifications from './pages/Notifications'
 export default function App() {
     return (
         <div className="app-container">
+            <DesktopNav />
             <Routes>
                 {/* Public routes */}
                 <Route path="/" element={<Splash />} />

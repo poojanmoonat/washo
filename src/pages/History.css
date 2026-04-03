@@ -63,3 +63,11 @@
     font-size: 0.9rem;
     color: var(--color-text-muted);
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .bookings-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -6,8 +6,8 @@ const AuthContext = createContext(null)
 // Mock user for demo mode
 const DEMO_USER = {
     id: 'demo-user-001',
-    phone: '+919876543210',
-    user_metadata: { name: 'Poojan Moonat' },
+    email: 'poojan@washo.in',
+    user_metadata: { full_name: 'Poojan Moonat' },
 }
 
 export function AuthProvider({ children }) {
@@ -41,54 +41,102 @@ export function AuthProvider({ children }) {
     }, [isConfigured])
 
     /**
-     * Send OTP to phone number
+     * Sign up with email + password
      */
-    const sendOtp = async (phone) => {
-        if (!isConfigured || !supabase) {
-            // Demo mode — simulate OTP sent
+    const signUp = async (email, password, name) => {
+        if (!isConfigured || !supabase || useDemoMode) {
+            // Demo mode
+            const demoUser = { ...DEMO_USER, email, user_metadata: { full_name: name } }
+            setUser(demoUser)
+            setSession({ user: demoUser })
             return { success: true, demo: true }
         }
         try {
-            const { error } = await supabase.auth.signInWithOtp({ phone })
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: { data: { full_name: name } },
+            })
             if (error) {
-                // If Phone provider is disabled, fall back to demo mode
-                if (error.message.toLowerCase().includes('unsupported')
-                    || error.message.toLowerCase().includes('phone')
-                    || error.status === 422) {
+                // Fall back to demo mode on certain errors
+                if (error.message?.includes('fetch') || error.status === 0) {
                     setUseDemoMode(true)
+                    const demoUser = { ...DEMO_USER, email, user_metadata: { full_name: name } }
+                    setUser(demoUser)
+                    setSession({ user: demoUser })
                     return { success: true, demo: true }
                 }
                 return { success: false, error: error.message }
             }
-            return { success: true }
-        } catch {
-            // Network or unexpected error — fall back to demo mode
+            return { success: true, data }
+        } catch (err) {
+            // Network error — fall back to demo mode
             setUseDemoMode(true)
+            const demoUser = { ...DEMO_USER, email, user_metadata: { full_name: name } }
+            setUser(demoUser)
+            setSession({ user: demoUser })
             return { success: true, demo: true }
         }
     }
 
     /**
-     * Verify OTP
+     * Sign in with email + password
      */
-    const verifyOtp = async (phone, token) => {
+    const signIn = async (email, password) => {
         if (!isConfigured || !supabase || useDemoMode) {
-            // Demo mode — any OTP works
+            // Demo mode — any credentials work
+            const demoUser = { ...DEMO_USER, email }
+            setUser(demoUser)
+            setSession({ user: demoUser })
+            return { success: true, demo: true }
+        }
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            })
+            if (error) {
+                // Fall back to demo mode on network errors
+                if (error.message?.includes('fetch') || error.message?.includes('Failed') || error.status === 0) {
+                    setUseDemoMode(true)
+                    const demoUser = { ...DEMO_USER, email }
+                    setUser(demoUser)
+                    setSession({ user: demoUser })
+                    return { success: true, demo: true }
+                }
+                return { success: false, error: error.message }
+            }
+            return { success: true, data }
+        } catch (err) {
+            // Network error — fall back to demo mode
+            setUseDemoMode(true)
+            const demoUser = { ...DEMO_USER, email }
+            setUser(demoUser)
+            setSession({ user: demoUser })
+            return { success: true, demo: true }
+        }
+    }
+
+    /**
+     * Sign in with Google OAuth
+     */
+    const signInWithGoogle = async () => {
+        if (!isConfigured || !supabase || useDemoMode) {
+            // Demo mode
             setUser(DEMO_USER)
             setSession({ user: DEMO_USER })
             return { success: true, demo: true }
         }
         try {
-            const { data, error } = await supabase.auth.verifyOtp({
-                phone,
-                token,
-                type: 'sms',
+            const { data, error } = await supabase.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: window.location.origin + '/home',
+                },
             })
             if (error) {
-                // If Phone provider is disabled, fall back to demo mode
-                if (error.message.toLowerCase().includes('unsupported')
-                    || error.message.toLowerCase().includes('phone')
-                    || error.status === 422) {
+                if (error.message?.includes('fetch') || error.status === 0) {
+                    setUseDemoMode(true)
                     setUser(DEMO_USER)
                     setSession({ user: DEMO_USER })
                     return { success: true, demo: true }
@@ -96,11 +144,29 @@ export function AuthProvider({ children }) {
                 return { success: false, error: error.message }
             }
             return { success: true, data }
-        } catch {
-            // Network or unexpected error — fall back to demo mode
+        } catch (err) {
+            setUseDemoMode(true)
             setUser(DEMO_USER)
             setSession({ user: DEMO_USER })
             return { success: true, demo: true }
+        }
+    }
+
+    /**
+     * Send password reset email
+     */
+    const resetPassword = async (email) => {
+        if (!isConfigured || !supabase) {
+            return { success: true, demo: true }
+        }
+        try {
+            const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin + '/login',
+            })
+            if (error) return { success: false, error: error.message }
+            return { success: true }
+        } catch (err) {
+            return { success: false, error: 'An unexpected error occurred' }
         }
     }
 
@@ -122,11 +188,13 @@ export function AuthProvider({ children }) {
         isConfigured,
         isAuthenticated: !!user,
         isDemoMode: !isConfigured || useDemoMode,
-        sendOtp,
-        verifyOtp,
+        signUp,
+        signIn,
+        signInWithGoogle,
+        resetPassword,
         signOut,
         // Helper to get display name
-        displayName: user?.user_metadata?.name || user?.phone || 'Poojan Moonat',
+        displayName: user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0] || 'User',
     }
 
     return (

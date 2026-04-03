@@ -191,3 +191,53 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
+
+/* Desktop Responsive */
+@media (min-width: 768px) {
+    .home-header {
+        padding-top: 8px;
+        margin-bottom: 32px;
+    }
+
+    .greeting-name {
+        font-size: 2.25rem;
+    }
+
+    .greeting-label {
+        font-size: 0.95rem;
+    }
+
+    .promo-banner {
+        padding: 28px 36px;
+        margin-bottom: 36px;
+    }
+
+    .promo-title {
+        font-size: 1.4rem;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    .stats-row {
+        gap: 16px;
+    }
+
+    .stat-item {
+        padding: 24px 16px;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.3rem;
+    }
+}
